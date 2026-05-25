@@ -98,5 +98,113 @@ void main() {
       final redeal = engine.determineWinner(inkles);
       expect(redeal.status, AuctionStatus.redeal);
     });
+
+    test('validateBid rejects bid when player has already bid', () {
+      final engine = BiddingEngine(dealer: Position.north);
+      // East has already bid
+      final current = [
+        BidEntry(
+          bidder: Position.east,
+          action: BidAction.bid,
+          bid: Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.east),
+        ),
+      ];
+
+      final result = engine.validateBid(
+        bidder: Position.east, // Already in currentBids
+        proposedBid: Bid(tricks: 8, suit: BidSuit.spades, bidder: Position.east),
+        currentBids: current,
+        isInkle: false,
+      );
+
+      expect(result.isValid, isFalse);
+      expect(result.errorMessage, contains('already bid'));
+    });
+
+    test('validateBid rejects inkle when canInkle returns false', () {
+      final engine = BiddingEngine(dealer: Position.north);
+      // After one bid, only the dealer can inkle (and only on first round)
+      // Third bidder cannot inkle
+      final current = [
+        BidEntry(
+          bidder: Position.east,
+          action: BidAction.pass,
+          bid: null,
+        ),
+        BidEntry(
+          bidder: Position.south,
+          action: BidAction.bid,
+          bid: Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.south),
+        ),
+      ];
+
+      final result = engine.validateBid(
+        bidder: Position.west,
+        proposedBid: Bid(tricks: 6, suit: BidSuit.spades, bidder: Position.west),
+        currentBids: current,
+        isInkle: true,
+      );
+
+      expect(result.isValid, isFalse);
+    });
+
+    test('validateBid rejects inkle with tricks not equal to 6', () {
+      final engine = BiddingEngine(dealer: Position.north);
+      // No bids yet, east can inkle but must bid tricks=6
+      final result = engine.validateBid(
+        bidder: Position.east,
+        proposedBid: Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.east),
+        currentBids: [],
+        isInkle: true,
+      );
+
+      expect(result.isValid, isFalse);
+      expect(result.errorMessage, contains('6'));
+    });
+
+    test('determineWinner returns redeal when all 4 players pass', () {
+      final engine = BiddingEngine(dealer: Position.north);
+      final allPass = [
+        BidEntry(bidder: Position.east, action: BidAction.pass, bid: null),
+        BidEntry(bidder: Position.south, action: BidAction.pass, bid: null),
+        BidEntry(bidder: Position.west, action: BidAction.pass, bid: null),
+        BidEntry(bidder: Position.north, action: BidAction.pass, bid: null),
+      ];
+
+      final result = engine.determineWinner(allPass);
+      expect(result.status, AuctionStatus.redeal);
+    });
+
+    test('determineWinner returns redeal when highest bid is only level 6', () {
+      final engine = BiddingEngine(dealer: Position.north);
+      // All four players bid level 6 (not inkle) — should trigger redeal
+      final bids = [
+        BidEntry(
+          bidder: Position.east,
+          action: BidAction.bid,
+          bid: Bid(tricks: 6, suit: BidSuit.noTrump, bidder: Position.east),
+        ),
+        BidEntry(bidder: Position.south, action: BidAction.pass, bid: null),
+        BidEntry(bidder: Position.west, action: BidAction.pass, bid: null),
+        BidEntry(bidder: Position.north, action: BidAction.pass, bid: null),
+      ];
+
+      final result = engine.determineWinner(bids);
+      expect(result.status, AuctionStatus.redeal);
+    });
+
+    test('determineWinner returns incomplete when fewer than 4 bids', () {
+      final engine = BiddingEngine(dealer: Position.north);
+      final partial = [
+        BidEntry(
+          bidder: Position.east,
+          action: BidAction.bid,
+          bid: Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.east),
+        ),
+      ];
+
+      final result = engine.determineWinner(partial);
+      expect(result.status, AuctionStatus.incomplete);
+    });
   });
 }

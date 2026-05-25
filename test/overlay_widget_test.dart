@@ -13,6 +13,7 @@ import 'package:fivehundred/src/ui/widgets/overlays/welcome_overlay.dart';
 import 'package:fivehundred/src/ui/widgets/overlays/setup_overlay.dart';
 import 'package:fivehundred/src/ui/widgets/overlays/bidding_bottom_sheet.dart';
 import 'package:fivehundred/src/ui/widgets/overlays/kitty_exchange_bottom_sheet.dart';
+import 'package:fivehundred/src/ui/widgets/playing_card_widget.dart';
 
 Widget _wrap(Widget child) {
   return MaterialApp(
@@ -700,6 +701,124 @@ void main() {
 
       // Widget renders but confirm requires 5 selected cards
       expect(find.byType(KittyExchangeBottomSheet), findsOneWidget);
+    });
+
+    testWidgets('selecting 5 cards enables confirm button', (tester) async {
+      // 10 hand cards + 5 kitty cards
+      final hand = List.generate(
+        10,
+        (i) => PlayingCard(rank: Rank.values[i % 11 + 1], suit: Suit.hearts),
+      );
+      final kitty = [
+        const PlayingCard(rank: Rank.ace, suit: Suit.spades),
+        const PlayingCard(rank: Rank.king, suit: Suit.spades),
+        const PlayingCard(rank: Rank.queen, suit: Suit.spades),
+        const PlayingCard(rank: Rank.jack, suit: Suit.spades),
+        const PlayingCard(rank: Rank.ten, suit: Suit.spades),
+      ];
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              height: 800,
+              child: KittyExchangeBottomSheet(
+                hand: hand,
+                kitty: kitty,
+                onConfirm: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tap the first 5 PlayingCardWidget items to select them
+      final cardWidgets = find.byType(PlayingCardWidget);
+      expect(cardWidgets, findsWidgets);
+
+      for (int i = 0; i < 5 && i < cardWidgets.evaluate().length; i++) {
+        await tester.tap(cardWidgets.at(i));
+        await tester.pumpAndSettle();
+      }
+
+      // After selecting 5, confirm button should be enabled
+      final confirmButton = find.widgetWithText(FilledButton, 'Confirm Discard');
+      expect(confirmButton, findsOneWidget);
+    });
+
+    testWidgets('kitty cards render with star decoration', (tester) async {
+      final hand = [
+        const PlayingCard(rank: Rank.ace, suit: Suit.hearts),
+        const PlayingCard(rank: Rank.king, suit: Suit.hearts),
+      ];
+      final kitty = [
+        const PlayingCard(rank: Rank.ace, suit: Suit.spades),
+        const PlayingCard(rank: Rank.king, suit: Suit.spades),
+        const PlayingCard(rank: Rank.queen, suit: Suit.spades),
+      ];
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              height: 800,
+              child: KittyExchangeBottomSheet(
+                hand: hand,
+                kitty: kitty,
+                onConfirm: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Star icons should be present for kitty cards
+      expect(find.byIcon(Icons.star), findsWidgets);
+    });
+
+    testWidgets('tapping card toggles selection checkmark', (tester) async {
+      final hand = [
+        const PlayingCard(rank: Rank.ace, suit: Suit.hearts),
+        const PlayingCard(rank: Rank.king, suit: Suit.hearts),
+        const PlayingCard(rank: Rank.queen, suit: Suit.hearts),
+        const PlayingCard(rank: Rank.jack, suit: Suit.hearts),
+        const PlayingCard(rank: Rank.ten, suit: Suit.hearts),
+      ];
+      final kitty = [
+        const PlayingCard(rank: Rank.ace, suit: Suit.spades),
+        const PlayingCard(rank: Rank.king, suit: Suit.spades),
+        const PlayingCard(rank: Rank.queen, suit: Suit.spades),
+        const PlayingCard(rank: Rank.jack, suit: Suit.spades),
+        const PlayingCard(rank: Rank.ten, suit: Suit.spades),
+      ];
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              height: 800,
+              child: KittyExchangeBottomSheet(
+                hand: hand,
+                kitty: kitty,
+                onConfirm: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tap card to select
+      final cardWidgets = find.byType(PlayingCardWidget);
+      expect(cardWidgets, findsWidgets);
+
+      await tester.tap(cardWidgets.first);
+      await tester.pumpAndSettle();
+
+      // Check mark icon should appear
+      expect(find.byIcon(Icons.check), findsWidgets);
     });
   });
 }

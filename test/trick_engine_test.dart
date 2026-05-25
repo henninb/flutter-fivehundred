@@ -202,4 +202,57 @@ void main() {
     expect(result.status, TrickStatus.error);
     expect(result.message, contains('Card not in hand'));
   });
+
+  test('getCurrentWinner: trump card beats non-trump lead', () {
+    // North leads spades (non-trump). East plays a heart (trump) → east wins.
+    final trick = Trick(
+      plays: [
+        CardPlay(card: _card(Rank.ace, Suit.spades), player: Position.north),
+        CardPlay(card: _card(Rank.six, Suit.hearts), player: Position.east),
+        CardPlay(card: _card(Rank.king, Suit.spades), player: Position.south),
+        CardPlay(card: _card(Rank.queen, Suit.spades), player: Position.west),
+      ],
+      leader: Position.north,
+      trumpSuit: Suit.hearts,
+    );
+
+    final engine =
+        TrickEngine(trumpRules: const TrumpRules(trumpSuit: Suit.hearts));
+    final winner = engine.getCurrentWinner(trick);
+    expect(winner, Position.east);
+  });
+
+  test('getCurrentWinner: highest trump wins when multiple trump played', () {
+    // North leads spades. East plays low trump. West plays high trump → west wins.
+    final trick = Trick(
+      plays: [
+        CardPlay(card: _card(Rank.ace, Suit.spades), player: Position.north),
+        CardPlay(card: _card(Rank.seven, Suit.hearts), player: Position.east),
+        CardPlay(card: _card(Rank.king, Suit.spades), player: Position.south),
+        CardPlay(card: _card(Rank.ace, Suit.hearts), player: Position.west),
+      ],
+      leader: Position.north,
+      trumpSuit: Suit.hearts,
+    );
+
+    final engine =
+        TrickEngine(trumpRules: const TrumpRules(trumpSuit: Suit.hearts));
+    final winner = engine.getCurrentWinner(trick);
+    expect(winner, Position.west);
+  });
+
+  test('hasLegalPlay returns true when hand is non-empty', () {
+    final trick = Trick(plays: [], leader: Position.north);
+    final hand = [_card(Rank.ace, Suit.hearts)];
+    final engine =
+        TrickEngine(trumpRules: const TrumpRules(trumpSuit: Suit.hearts));
+    expect(engine.hasLegalPlay(trick: trick, hand: hand), isTrue);
+  });
+
+  test('hasLegalPlay returns false when hand is empty', () {
+    final trick = Trick(plays: [], leader: Position.north);
+    final engine =
+        TrickEngine(trumpRules: const TrumpRules(trumpSuit: Suit.hearts));
+    expect(engine.hasLegalPlay(trick: trick, hand: []), isFalse);
+  });
 }

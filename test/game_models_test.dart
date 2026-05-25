@@ -388,5 +388,82 @@ void main() {
 
       expect(entry.toString().toLowerCase(), contains('inkle'));
     });
+
+    test('equality holds for identical entries', () {
+      final bid = Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.north);
+      final a = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final b = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      expect(a, equals(b));
+      expect(a == b, isTrue);
+    });
+
+    test('equality is false for different bidders', () {
+      final bid = Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.north);
+      final a = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final b = BidEntry(bidder: Position.east, action: BidAction.bid, bid: bid);
+      expect(a == b, isFalse);
+    });
+
+    test('hashCode is consistent', () {
+      final bid = Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.north);
+      final a = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final b = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      expect(a.hashCode, equals(b.hashCode));
+    });
+  });
+
+  group('Trick', () {
+    test('winner getter throws UnsupportedError', () {
+      final trick = Trick(plays: [], leader: Position.north);
+      expect(() => trick.winner, throwsUnsupportedError);
+    });
+
+    test('copyWith creates new trick with updated fields', () {
+      final trick = Trick(plays: [], leader: Position.north, trumpSuit: Suit.hearts);
+      final newTrick = trick.copyWith(leader: Position.east, trumpSuit: Suit.spades);
+      expect(newTrick.leader, Position.east);
+      expect(newTrick.trumpSuit, Suit.spades);
+      expect(newTrick.plays, isEmpty);
+    });
+
+    test('equality holds for identical tricks', () {
+      final play = CardPlay(
+        card: PlayingCard(rank: Rank.ace, suit: Suit.hearts),
+        player: Position.north,
+      );
+      final a = Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
+      final b = Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
+      expect(a, equals(b));
+    });
+
+    test('equality is false for different leaders', () {
+      final a = Trick(plays: [], leader: Position.north);
+      final b = Trick(plays: [], leader: Position.east);
+      expect(a == b, isFalse);
+    });
+
+    test('equality is false for different trumpSuits', () {
+      final a = Trick(plays: [], leader: Position.north, trumpSuit: Suit.hearts);
+      final b = Trick(plays: [], leader: Position.north, trumpSuit: Suit.spades);
+      expect(a == b, isFalse);
+    });
+
+    test('toString contains play count and leader name', () {
+      final trick = Trick(plays: [], leader: Position.south);
+      expect(trick.toString(), contains('0'));
+      expect(trick.toString().toLowerCase(), contains('south'));
+    });
+
+    test('identical object equals itself', () {
+      final trick = Trick(plays: [], leader: Position.north);
+      // ignore: unrelated_type_equality_checks
+      expect(trick == trick, isTrue);
+    });
+
+    test('equals non-Trick returns false', () {
+      final trick = Trick(plays: [], leader: Position.north);
+      // ignore: unrelated_type_equality_checks
+      expect(trick == 'not a trick', isFalse);
+    });
   });
 }
