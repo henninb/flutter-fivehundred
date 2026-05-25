@@ -556,4 +556,56 @@ void main() {
       expect(eval.hasJoker, isFalse);
     });
   });
+
+  group('BiddingAI.chooseBid', () {
+    test('chooseBid passes with very weak hand', () {
+      final weakHand = [
+        _c(Rank.four, Suit.spades),
+        _c(Rank.five, Suit.hearts),
+        _c(Rank.six, Suit.clubs),
+        _c(Rank.seven, Suit.diamonds),
+        _c(Rank.eight, Suit.spades),
+        _c(Rank.nine, Suit.hearts),
+        _c(Rank.four, Suit.clubs),
+        _c(Rank.five, Suit.diamonds),
+        _c(Rank.six, Suit.spades),
+        _c(Rank.seven, Suit.hearts),
+      ];
+
+      final decision = BiddingAI.chooseBid(
+        hand: weakHand,
+        currentBids: [],
+        position: Position.north,
+        canInkle: false,
+      );
+
+      expect(decision.action, BidAction.pass);
+    });
+
+    test('chooseBid bids with strong trump hand when no competition', () {
+      final strongHand = [
+        const PlayingCard(rank: Rank.joker, suit: Suit.spades),
+        _c(Rank.jack, Suit.hearts),   // Right bower (hearts trump)
+        _c(Rank.jack, Suit.diamonds), // Left bower (hearts trump)
+        _c(Rank.ace, Suit.hearts),
+        _c(Rank.king, Suit.hearts),
+        _c(Rank.queen, Suit.hearts),
+        _c(Rank.ten, Suit.hearts),
+        _c(Rank.nine, Suit.hearts),
+        _c(Rank.eight, Suit.hearts),
+        _c(Rank.seven, Suit.hearts),
+      ];
+
+      final decision = BiddingAI.chooseBid(
+        hand: strongHand,
+        currentBids: [],
+        position: Position.north,
+        canInkle: false,
+      );
+
+      expect(decision.action, BidAction.bid);
+      expect(decision.bid, isNotNull);
+      expect(decision.bid!.suit, BidSuit.hearts);
+    });
+  });
 }

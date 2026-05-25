@@ -121,5 +121,40 @@ void main() {
         expect(StringSanitizer.minNameLength, 1);
       });
     });
+
+    group('possessive', () {
+      test('returns empty string for empty input', () {
+        expect(StringSanitizer.possessive(''), '');
+      });
+
+      test('returns empty string for whitespace-only input', () {
+        expect(StringSanitizer.possessive('   '), '');
+      });
+
+      test('You becomes Your', () {
+        expect(StringSanitizer.possessive('You'), 'Your');
+      });
+
+      test('you becomes your', () {
+        expect(StringSanitizer.possessive('you'), 'your');
+      });
+
+      test('I becomes My', () {
+        expect(StringSanitizer.possessive('I'), 'My');
+      });
+
+      test('i becomes my', () {
+        expect(StringSanitizer.possessive('i'), 'my');
+      });
+
+      test('regular name gets apostrophe-s', () {
+        expect(StringSanitizer.possessive('Brian'), "Brian's");
+        expect(StringSanitizer.possessive('Alice'), "Alice's");
+      });
+
+      test('trims whitespace before applying possessive', () {
+        expect(StringSanitizer.possessive('  Bob  '), "Bob's");
+      });
+    });
   });
 }

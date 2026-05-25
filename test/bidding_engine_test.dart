@@ -162,6 +162,19 @@ void main() {
       expect(result.errorMessage, contains('6'));
     });
 
+    test('validateBid accepts valid inkle with tricks=6 and eligible bidder', () {
+      // Dealer is north, so first bidder is east who can inkle
+      final engine = BiddingEngine(dealer: Position.north);
+      final result = engine.validateBid(
+        bidder: Position.east,
+        proposedBid: Bid(tricks: 6, suit: BidSuit.spades, bidder: Position.east),
+        currentBids: [],
+        isInkle: true,
+      );
+
+      expect(result.isValid, isTrue);
+    });
+
     test('determineWinner returns redeal when all 4 players pass', () {
       final engine = BiddingEngine(dealer: Position.north);
       final allPass = [

@@ -12,6 +12,7 @@ import 'package:fivehundred/src/ui/widgets/overlays/test_hands_dialog.dart';
 import 'package:fivehundred/src/ui/widgets/setup_screen.dart';
 import 'package:fivehundred/src/ui/widgets/suit_nomination_dialog.dart';
 import 'package:fivehundred/src/ui/screens/settings_screen.dart';
+import 'package:fivehundred/src/ui/widgets/trick_area.dart';
 
 Widget _wrap(Widget child) {
   return MaterialApp(
@@ -656,6 +657,67 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.arrow_forward), findsWidgets);
+    });
+  });
+
+  // ============================================================
+  // TrickArea
+  // ============================================================
+  group('TrickArea', () {
+    testWidgets('shows placeholder icon when trick is null', (tester) async {
+      await tester.pumpWidget(
+        _wrap(const SizedBox(width: 400, height: 400, child: TrickArea())),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.blur_circular), findsOneWidget);
+    });
+
+    testWidgets('shows placeholder icon when trick is empty', (tester) async {
+      final trick = Trick(plays: [], leader: Position.north);
+      await tester.pumpWidget(
+        _wrap(SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.blur_circular), findsOneWidget);
+    });
+
+    testWidgets('renders cards in trick including south position', (tester) async {
+      final trick = Trick(
+        plays: [
+          CardPlay(
+            card: const PlayingCard(rank: Rank.ace, suit: Suit.clubs),
+            player: Position.north,
+          ),
+          CardPlay(
+            card: const PlayingCard(rank: Rank.king, suit: Suit.clubs),
+            player: Position.south,
+          ),
+        ],
+        leader: Position.north,
+      );
+      await tester.pumpWidget(
+        _wrap(SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(TrickArea), findsOneWidget);
+      expect(find.text('♣'), findsWidgets);
+    });
+
+    testWidgets('renders diamonds suit label for diamonds lead', (tester) async {
+      final trick = Trick(
+        plays: [
+          CardPlay(
+            card: const PlayingCard(rank: Rank.ace, suit: Suit.diamonds),
+            player: Position.north,
+          ),
+        ],
+        leader: Position.north,
+      );
+      await tester.pumpWidget(
+        _wrap(SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('♦'), findsWidgets);
     });
   });
 }

@@ -370,6 +370,67 @@ void main() {
     });
   });
 
+  group('HandScore.toString', () {
+    test('toString for made contract', () {
+      const score = HandScore(
+        contractorPoints: 200,
+        opponentPoints: 30,
+        contractMade: true,
+        tricksOver: 0,
+        tricksUnder: 0,
+      );
+      expect(score.toString(), contains('made'));
+      expect(score.toString(), contains('200'));
+    });
+
+    test('toString for failed contract', () {
+      const score = HandScore(
+        contractorPoints: -300,
+        opponentPoints: 40,
+        contractMade: false,
+        tricksOver: 0,
+        tricksUnder: 2,
+      );
+      expect(score.toString(), contains('failed'));
+      expect(score.toString(), contains('-300'));
+    });
+
+    test('toString for slam', () {
+      const score = HandScore(
+        contractorPoints: 250,
+        opponentPoints: 0,
+        contractMade: true,
+        tricksOver: 3,
+        tricksUnder: 0,
+        isSlam: true,
+      );
+      expect(score.toString().toUpperCase(), contains('SLAM'));
+      expect(score.toString(), contains('250'));
+    });
+  });
+
+  group('FiveHundredScorer.getHandResultDescription East-West', () {
+    test('describes east-west contractor correctly', () {
+      const contract =
+          Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.east);
+      const score = HandScore(
+        contractorPoints: 200,
+        opponentPoints: 30,
+        contractMade: true,
+        tricksOver: 0,
+        tricksUnder: 0,
+      );
+
+      final desc = FiveHundredScorer.getHandResultDescription(
+        contract: contract,
+        score: score,
+        contractorTeam: Team.eastWest,
+      );
+
+      expect(desc.toLowerCase(), contains('east-west'));
+    });
+  });
+
   group('FiveHundredScorer.getGameOverMessage', () {
     test('generates correct message for North-South win', () {
       final msg = FiveHundredScorer.getGameOverMessage(

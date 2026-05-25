@@ -46,6 +46,18 @@ void main() {
       const joker = PlayingCard(rank: Rank.joker, suit: Suit.hearts);
       expect(joker.label, 'JOKER');
     });
+
+    test('isJack returns true for jack cards', () {
+      const jack = PlayingCard(rank: Rank.jack, suit: Suit.spades);
+      expect(jack.isJack, isTrue);
+    });
+
+    test('isJack returns false for non-jack cards', () {
+      const ace = PlayingCard(rank: Rank.ace, suit: Suit.spades);
+      expect(ace.isJack, isFalse);
+      const joker = PlayingCard(rank: Rank.joker, suit: Suit.spades);
+      expect(joker.isJack, isFalse);
+    });
   });
 
   group('Deck creation', () {

@@ -465,5 +465,35 @@ void main() {
       // ignore: unrelated_type_equality_checks
       expect(trick == 'not a trick', isFalse);
     });
+
+    test('hashCode returns same value on repeated calls', () {
+      final play = CardPlay(
+        card: PlayingCard(rank: Rank.ace, suit: Suit.hearts),
+        player: Position.north,
+      );
+      final trick = Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
+      expect(trick.hashCode, equals(trick.hashCode));
+    });
+  });
+
+  group('BidEntry isBid', () {
+    test('isBid returns true for bid action', () {
+      final bid = Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.north);
+      final entry = BidEntry(
+        bidder: Position.north,
+        action: BidAction.bid,
+        bid: bid,
+      );
+      expect(entry.isBid, isTrue);
+    });
+
+    test('isBid returns false for pass action', () {
+      final entry = BidEntry(
+        bidder: Position.north,
+        action: BidAction.pass,
+        bid: null,
+      );
+      expect(entry.isBid, isFalse);
+    });
   });
 }

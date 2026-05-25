@@ -401,5 +401,19 @@ void main() {
         contains('♠'),
       );
     });
+
+    test('displays diamonds trump correctly', () {
+      expect(
+        const TrumpRules(trumpSuit: Suit.diamonds).toString(),
+        contains('♦'),
+      );
+    });
+
+    test('displays clubs trump correctly', () {
+      expect(
+        const TrumpRules(trumpSuit: Suit.clubs).toString(),
+        contains('♣'),
+      );
+    });
   });
 }

@@ -125,4 +125,26 @@ void main() {
       expect(updated.trumpSuit, Suit.spades);
     });
   });
+
+  group('GameState computed phase checks', () {
+    test('isBiddingPhase returns true when currentPhase is bidding', () {
+      const state = GameState(currentPhase: GamePhase.bidding);
+      expect(state.isBiddingPhase, isTrue);
+    });
+
+    test('isBiddingPhase returns false when currentPhase is not bidding', () {
+      const state = GameState(currentPhase: GamePhase.play);
+      expect(state.isBiddingPhase, isFalse);
+    });
+
+    test('isPlayPhase returns true when currentPhase is play', () {
+      const state = GameState(currentPhase: GamePhase.play);
+      expect(state.isPlayPhase, isTrue);
+    });
+
+    test('isPlayPhase returns false when currentPhase is not play', () {
+      const state = GameState(currentPhase: GamePhase.bidding);
+      expect(state.isPlayPhase, isFalse);
+    });
+  });
 }
