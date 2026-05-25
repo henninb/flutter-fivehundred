@@ -40,7 +40,8 @@ void main() {
       expect(settings, const GameSettings());
     });
 
-    test('loadSettings returns defaults when json is valid but not a map', () async {
+    test('loadSettings returns defaults when json is valid but not a map',
+        () async {
       // Valid JSON array instead of object — causes a cast error (non-FormatException)
       SharedPreferences.setMockInitialValues({'game_settings': '[1,2,3]'});
       repository = SettingsRepository();

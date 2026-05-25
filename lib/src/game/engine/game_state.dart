@@ -270,14 +270,12 @@ class GameState {
       currentHighBid: currentHighBid == _absent
           ? this.currentHighBid
           : currentHighBid as Bid?,
-      winningBid:
-          winningBid == _absent ? this.winningBid : winningBid as Bid?,
+      winningBid: winningBid == _absent ? this.winningBid : winningBid as Bid?,
       contractor:
           contractor == _absent ? this.contractor : contractor as Position?,
       trumpSuit: trumpSuit == _absent ? this.trumpSuit : trumpSuit as Suit?,
-      currentTrick: currentTrick == _absent
-          ? this.currentTrick
-          : currentTrick as Trick?,
+      currentTrick:
+          currentTrick == _absent ? this.currentTrick : currentTrick as Trick?,
       completedTricks: completedTricks ?? this.completedTricks,
       currentPlayer: currentPlayer == _absent
           ? this.currentPlayer
@@ -305,8 +303,9 @@ class GameState {
       pendingCardIndex: pendingCardIndex == _absent
           ? this.pendingCardIndex
           : pendingCardIndex as int?,
-      nominatedSuit:
-          nominatedSuit == _absent ? this.nominatedSuit : nominatedSuit as Suit?,
+      nominatedSuit: nominatedSuit == _absent
+          ? this.nominatedSuit
+          : nominatedSuit as Suit?,
       canPlayerClaimRemainingTricks:
           canPlayerClaimRemainingTricks ?? this.canPlayerClaimRemainingTricks,
     );

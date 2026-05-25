@@ -256,7 +256,8 @@ void main() {
     expect(engine.hasLegalPlay(trick: trick, hand: []), isFalse);
   });
 
-  test('validatePlay error message includes club suit symbol when clubs led', () {
+  test('validatePlay error message includes club suit symbol when clubs led',
+      () {
     final trick = Trick(
       plays: [
         CardPlay(card: _card(Rank.ace, Suit.clubs), player: Position.north),
@@ -268,7 +269,8 @@ void main() {
       _card(Rank.ten, Suit.diamonds),
     ];
 
-    final engine = TrickEngine(trumpRules: const TrumpRules(trumpSuit: Suit.hearts));
+    final engine =
+        TrickEngine(trumpRules: const TrumpRules(trumpSuit: Suit.hearts));
     final validation = engine.validatePlay(
       trick: trick,
       card: hand.last,

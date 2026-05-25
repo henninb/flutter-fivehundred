@@ -136,8 +136,7 @@ class TrickArea extends StatelessWidget {
           Text(
             play.player.name[0].toUpperCase(),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color:
-                      Theme.of(context).colorScheme.onSurface.withAlpha(128),
+                  color: Theme.of(context).colorScheme.onSurface.withAlpha(128),
                   fontSize: cardWidth * 0.12,
                   fontWeight: isWinning ? FontWeight.bold : FontWeight.normal,
                 ),

@@ -56,7 +56,8 @@ void main() {
       final evalWithJoker = BiddingAI.evaluateSuit(handWithJoker, Suit.hearts);
       final evalWithout = BiddingAI.evaluateSuit(handWithoutJoker, Suit.hearts);
 
-      expect(evalWithJoker.estimatedTricks, greaterThan(evalWithout.estimatedTricks));
+      expect(evalWithJoker.estimatedTricks,
+          greaterThan(evalWithout.estimatedTricks));
       expect(evalWithJoker.hasJoker, isTrue);
       expect(evalWithout.hasJoker, isFalse);
     });
@@ -97,7 +98,8 @@ void main() {
       expect(eval.hasLeftBower, isTrue);
     });
 
-    test('strong trump hand with joker+right+left bower gets high estimate', () {
+    test('strong trump hand with joker+right+left bower gets high estimate',
+        () {
       final hand = [
         const PlayingCard(rank: Rank.joker, suit: Suit.spades),
         _c(Rank.jack, Suit.hearts), // Right bower
@@ -452,7 +454,10 @@ void main() {
       if (decision.action == BidAction.bid) {
         // If bidding, must beat 7 spades
         expect(decision.bid, isNotNull);
-        expect(decision.bid!.beats(Bid(tricks: 7, suit: BidSuit.spades, bidder: Position.east)), isTrue);
+        expect(
+            decision.bid!.beats(
+                Bid(tricks: 7, suit: BidSuit.spades, bidder: Position.east)),
+            isTrue);
       }
     });
 
@@ -585,7 +590,7 @@ void main() {
     test('chooseBid bids with strong trump hand when no competition', () {
       final strongHand = [
         const PlayingCard(rank: Rank.joker, suit: Suit.spades),
-        _c(Rank.jack, Suit.hearts),   // Right bower (hearts trump)
+        _c(Rank.jack, Suit.hearts), // Right bower (hearts trump)
         _c(Rank.jack, Suit.diamonds), // Left bower (hearts trump)
         _c(Rank.ace, Suit.hearts),
         _c(Rank.king, Suit.hearts),

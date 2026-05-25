@@ -263,7 +263,8 @@ void main() {
       expect(find.text('Welcome!'), findsOneWidget);
     });
 
-    testWidgets('renders without crashing even when asset missing', (tester) async {
+    testWidgets('renders without crashing even when asset missing',
+        (tester) async {
       await tester.pumpWidget(
         _wrap(WelcomeOverlay(onStartGame: () {})),
       );
@@ -326,7 +327,8 @@ void main() {
           Position.south: const PlayingCard(rank: Rank.ace, suit: Suit.hearts),
           Position.north: const PlayingCard(rank: Rank.king, suit: Suit.spades),
           Position.east: const PlayingCard(rank: Rank.queen, suit: Suit.clubs),
-          Position.west: const PlayingCard(rank: Rank.jack, suit: Suit.diamonds),
+          Position.west:
+              const PlayingCard(rank: Rank.jack, suit: Suit.diamonds),
         },
         playerHasSelectedCutCard: true,
       );
@@ -743,7 +745,8 @@ void main() {
       }
 
       // After selecting 5, confirm button should be enabled
-      final confirmButton = find.widgetWithText(FilledButton, 'Confirm Discard');
+      final confirmButton =
+          find.widgetWithText(FilledButton, 'Confirm Discard');
       expect(confirmButton, findsOneWidget);
     });
 

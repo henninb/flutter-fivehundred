@@ -402,7 +402,11 @@ void main() {
             // Should have been rejected with error status
             expect(
               engine.state.gameStatus,
-              anyOf([contains('beat'), contains('Invalid'), contains('Bid must')]),
+              anyOf([
+                contains('beat'),
+                contains('Invalid'),
+                contains('Bid must')
+              ]),
             );
           }
         }
@@ -619,7 +623,8 @@ void main() {
 
         if (engine.state.currentPhase == GamePhase.bidding) {
           final handBefore = List<PlayingCard>.from(engine.state.playerHand);
-          engine.applyTestHand(_strongHeartHand().sublist(0, 9)); // Only 9 cards
+          engine
+              .applyTestHand(_strongHeartHand().sublist(0, 9)); // Only 9 cards
           // Hand should be unchanged
           expect(engine.state.playerHand, equals(handBefore));
         }
@@ -802,7 +807,8 @@ void main() {
   // Kitty exchange flow
   // ============================================================
   group('GameEngine - kitty exchange flow', () {
-    test('toggleCardSelection works in kitty exchange when player is contractor',
+    test(
+        'toggleCardSelection works in kitty exchange when player is contractor',
         () {
       fakeAsync((async) {
         final engine = GameEngine();
@@ -873,7 +879,8 @@ void main() {
               engine.toggleCardSelection(i);
             }
             // Should be limited to 5
-            expect(engine.state.selectedCardIndices.length, lessThanOrEqualTo(5));
+            expect(
+                engine.state.selectedCardIndices.length, lessThanOrEqualTo(5));
           }
         }
         engine.dispose();
@@ -965,8 +972,8 @@ void main() {
           if (engine.state.currentPhase == GamePhase.play &&
               engine.state.currentPlayer == Position.south) {
             // Find joker in hand
-            final jokerIndex = engine.state.playerHand
-                .indexWhere((c) => c.isJoker);
+            final jokerIndex =
+                engine.state.playerHand.indexWhere((c) => c.isJoker);
             if (jokerIndex >= 0 && engine.state.currentTrick!.isEmpty) {
               engine.playCard(jokerIndex);
               // Should show suit nomination dialog
@@ -1038,7 +1045,8 @@ void main() {
       return true;
     }
 
-    test('south wins 10-hearts bid and plays all 10 tricks reaching scoring', () {
+    test('south wins 10-hearts bid and plays all 10 tricks reaching scoring',
+        () {
       fakeAsync((async) {
         final engine = GameEngine();
         _setupToBidding(engine);
@@ -1064,7 +1072,8 @@ void main() {
       });
     });
 
-    test('scoring phase transitions to game over when NS reaches 500 points', () {
+    test('scoring phase transitions to game over when NS reaches 500 points',
+        () {
       fakeAsync((async) {
         final engine = GameEngine();
         _setupToBidding(engine);
@@ -1080,7 +1089,8 @@ void main() {
           expect(engine.state.currentPhase, GamePhase.gameOver);
           expect(engine.state.showGameOverDialog, isTrue);
           expect(engine.state.gameOverData, isNotNull);
-          expect(engine.state.gameOverData!.winningTeam, equals(Team.northSouth));
+          expect(
+              engine.state.gameOverData!.winningTeam, equals(Team.northSouth));
 
           // Dismiss should clear dialog
           engine.dismissGameOverDialog();
@@ -1201,7 +1211,8 @@ void main() {
   // Claim remaining tricks
   // ============================================================
   group('GameEngine - claim remaining tricks', () {
-    test('claimRemainingTricks completes all remaining tricks when available', () {
+    test('claimRemainingTricks completes all remaining tricks when available',
+        () {
       fakeAsync((async) {
         final engine = GameEngine();
         _setupToBidding(engine);

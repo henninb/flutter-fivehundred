@@ -150,7 +150,8 @@ void main() {
       expect(passed, isTrue);
     });
 
-    testWidgets('shows suit buttons (spades clubs diamonds hearts NT)', (tester) async {
+    testWidgets('shows suit buttons (spades clubs diamonds hearts NT)',
+        (tester) async {
       await tester.pumpWidget(
         _wrap(
           SizedBox(
@@ -202,7 +203,8 @@ void main() {
       expect(find.text('10'), findsOneWidget);
     });
 
-    testWidgets('tapping suit selects it and enables bid button', (tester) async {
+    testWidgets('tapping suit selects it and enables bid button',
+        (tester) async {
       Bid? bidMade;
       await tester.pumpWidget(
         _wrap(

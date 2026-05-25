@@ -437,7 +437,6 @@ class BiddingAI {
       hasLeftBower: false,
     );
   }
-
 }
 
 /// Result of hand evaluation for a suit

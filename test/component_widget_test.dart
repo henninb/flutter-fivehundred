@@ -160,7 +160,8 @@ void main() {
       expect(selected, equals(Suit.hearts));
     });
 
-    testWidgets('tapping diamonds calls callback with diamonds', (tester) async {
+    testWidgets('tapping diamonds calls callback with diamonds',
+        (tester) async {
       Suit? selected;
       await tester.pumpWidget(
         MaterialApp(
@@ -247,7 +248,8 @@ void main() {
       await tester.pumpWidget(
         _wrap(
           SettingsScreen(
-            currentSettings: const GameSettings(selectedTheme: ThemeType.spring),
+            currentSettings:
+                const GameSettings(selectedTheme: ThemeType.spring),
             onSettingsChange: (_) {},
             onBackPressed: () {},
           ),
@@ -308,7 +310,8 @@ void main() {
       expect(find.text('Cut for Deal'), findsOneWidget);
     });
 
-    testWidgets('shows Deal in setup phase without Cut for Deal status', (tester) async {
+    testWidgets('shows Deal in setup phase without Cut for Deal status',
+        (tester) async {
       const state = GameState(
         gameStarted: true,
         currentPhase: GamePhase.setup,
@@ -319,7 +322,8 @@ void main() {
       expect(find.text('Deal'), findsOneWidget);
     });
 
-    testWidgets('shows Deal in cutForDeal after player selected', (tester) async {
+    testWidgets('shows Deal in cutForDeal after player selected',
+        (tester) async {
       const state = GameState(
         gameStarted: true,
         currentPhase: GamePhase.cutForDeal,
@@ -330,7 +334,8 @@ void main() {
       expect(find.text('Deal'), findsOneWidget);
     });
 
-    testWidgets('shows nothing in cutForDeal before player selects', (tester) async {
+    testWidgets('shows nothing in cutForDeal before player selects',
+        (tester) async {
       const state = GameState(
         gameStarted: true,
         currentPhase: GamePhase.cutForDeal,
@@ -341,7 +346,8 @@ void main() {
       expect(find.byType(FilledButton), findsNothing);
     });
 
-    testWidgets('shows kitty discard button when contractor is south', (tester) async {
+    testWidgets('shows kitty discard button when contractor is south',
+        (tester) async {
       const state = GameState(
         gameStarted: true,
         currentPhase: GamePhase.kittyExchange,
@@ -364,7 +370,8 @@ void main() {
       expect(find.textContaining('Discard'), findsOneWidget);
     });
 
-    testWidgets('shows Claim button during play when canClaimTricks=true', (tester) async {
+    testWidgets('shows Claim button during play when canClaimTricks=true',
+        (tester) async {
       const state = GameState(
         gameStarted: true,
         currentPhase: GamePhase.play,
@@ -412,7 +419,8 @@ void main() {
       expect(find.byType(FilledButton), findsNothing);
     });
 
-    testWidgets('shows nothing in play phase without claim ability', (tester) async {
+    testWidgets('shows nothing in play phase without claim ability',
+        (tester) async {
       const state = GameState(
         gameStarted: true,
         currentPhase: GamePhase.play,
@@ -422,7 +430,8 @@ void main() {
       expect(find.byType(FilledButton), findsNothing);
     });
 
-    testWidgets('kitty exchange shows nothing when contractor is not south', (tester) async {
+    testWidgets('kitty exchange shows nothing when contractor is not south',
+        (tester) async {
       const state = GameState(
         gameStarted: true,
         currentPhase: GamePhase.kittyExchange,
@@ -448,7 +457,8 @@ void main() {
       expect(find.text('Ready to Play!'), findsOneWidget);
     });
 
-    testWidgets('shows tap Cut for Deal message when status contains it', (tester) async {
+    testWidgets('shows tap Cut for Deal message when status contains it',
+        (tester) async {
       const state = GameState(
         currentPhase: GamePhase.setup,
         gameStatus: 'Cut for Deal',
@@ -458,7 +468,8 @@ void main() {
       expect(find.textContaining('Cut for Deal'), findsWidgets);
     });
 
-    testWidgets('shows Deal message when status does not contain Cut for Deal', (tester) async {
+    testWidgets('shows Deal message when status does not contain Cut for Deal',
+        (tester) async {
       const state = GameState(
         currentPhase: GamePhase.setup,
         gameStatus: 'Ready',
@@ -488,7 +499,8 @@ void main() {
       expect(find.byType(CardBackWidget), findsWidgets);
     });
 
-    testWidgets('shows ReadyToStart after player selected cut card', (tester) async {
+    testWidgets('shows ReadyToStart after player selected cut card',
+        (tester) async {
       final cutDeck = List.generate(
         5,
         (i) => PlayingCard(
@@ -609,7 +621,8 @@ void main() {
       expect(received, isNotEmpty);
     });
 
-    testWidgets('switching to constraints tab shows shuffle icons', (tester) async {
+    testWidgets('switching to constraints tab shows shuffle icons',
+        (tester) async {
       await tester.pumpWidget(
         _wrap(TestHandsDialog(onTestHandSelected: (_) {})),
       );
@@ -621,7 +634,8 @@ void main() {
       expect(find.byIcon(Icons.shuffle), findsWidgets);
     });
 
-    testWidgets('tapping constraint fires callback with a hand', (tester) async {
+    testWidgets('tapping constraint fires callback with a hand',
+        (tester) async {
       List<PlayingCard>? received;
       await tester.pumpWidget(
         MaterialApp(
@@ -675,13 +689,15 @@ void main() {
     testWidgets('shows placeholder icon when trick is empty', (tester) async {
       final trick = Trick(plays: [], leader: Position.north);
       await tester.pumpWidget(
-        _wrap(SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+        _wrap(
+            SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
       );
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.blur_circular), findsOneWidget);
     });
 
-    testWidgets('renders cards in trick including south position', (tester) async {
+    testWidgets('renders cards in trick including south position',
+        (tester) async {
       final trick = Trick(
         plays: [
           CardPlay(
@@ -696,14 +712,16 @@ void main() {
         leader: Position.north,
       );
       await tester.pumpWidget(
-        _wrap(SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+        _wrap(
+            SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
       );
       await tester.pumpAndSettle();
       expect(find.byType(TrickArea), findsOneWidget);
       expect(find.text('♣'), findsWidgets);
     });
 
-    testWidgets('renders diamonds suit label for diamonds lead', (tester) async {
+    testWidgets('renders diamonds suit label for diamonds lead',
+        (tester) async {
       final trick = Trick(
         plays: [
           CardPlay(
@@ -714,7 +732,8 @@ void main() {
         leader: Position.north,
       );
       await tester.pumpWidget(
-        _wrap(SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+        _wrap(
+            SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
       );
       await tester.pumpAndSettle();
       expect(find.text('♦'), findsWidgets);

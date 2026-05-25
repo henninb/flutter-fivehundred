@@ -47,7 +47,8 @@ void main() {
 
   group('PlayAI.chooseCard - leading', () {
     test('leads highest card from longest non-trump suit', () {
-      final trick = Trick(plays: [], leader: Position.south, trumpSuit: Suit.spades);
+      final trick =
+          Trick(plays: [], leader: Position.south, trumpSuit: Suit.spades);
       final hand = [
         _c(Rank.ace, Suit.hearts),
         _c(Rank.king, Suit.hearts),
@@ -73,7 +74,8 @@ void main() {
     });
 
     test('leads highest trump when holding 3 or more trumps', () {
-      final trick = Trick(plays: [], leader: Position.south, trumpSuit: Suit.spades);
+      final trick =
+          Trick(plays: [], leader: Position.south, trumpSuit: Suit.spades);
       final hand = [
         _c(Rank.ace, Suit.spades), // Trump
         _c(Rank.king, Suit.spades), // Trump
@@ -98,7 +100,8 @@ void main() {
     });
 
     test('leads highest card when all cards are trump', () {
-      final trick = Trick(plays: [], leader: Position.south, trumpSuit: Suit.hearts);
+      final trick =
+          Trick(plays: [], leader: Position.south, trumpSuit: Suit.hearts);
       final hand = [
         _c(Rank.ace, Suit.hearts),
         _c(Rank.king, Suit.hearts),
@@ -315,7 +318,8 @@ void main() {
     });
 
     test('handles single card hand', () {
-      final trick = Trick(plays: [], leader: Position.south, trumpSuit: Suit.hearts);
+      final trick =
+          Trick(plays: [], leader: Position.south, trumpSuit: Suit.hearts);
       final hand = [_c(Rank.five, Suit.clubs)];
       final rules = _trumpRules(Suit.hearts);
       final engine = _engine(Suit.hearts);
@@ -333,7 +337,8 @@ void main() {
     });
 
     test('handles following when tied for longest suit', () {
-      final trick = Trick(plays: [], leader: Position.south, trumpSuit: Suit.spades);
+      final trick =
+          Trick(plays: [], leader: Position.south, trumpSuit: Suit.spades);
       final hand = [
         _c(Rank.ace, Suit.hearts),
         _c(Rank.king, Suit.hearts),

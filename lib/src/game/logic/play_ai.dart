@@ -134,7 +134,9 @@ class PlayAI {
 
     // Opponent is winning - try to win with lowest winning card
     final winningCard = currentWinnerPos != null
-        ? currentTrick.plays.firstWhere((p) => p.player == currentWinnerPos).card
+        ? currentTrick.plays
+            .firstWhere((p) => p.player == currentWinnerPos)
+            .card
         : currentTrick.plays.first.card;
 
     final cardsWeCanWinWith = legalCards.where((c) {

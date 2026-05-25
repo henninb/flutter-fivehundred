@@ -112,7 +112,8 @@ void main() {
 
       final result = engine.validateBid(
         bidder: Position.east, // Already in currentBids
-        proposedBid: Bid(tricks: 8, suit: BidSuit.spades, bidder: Position.east),
+        proposedBid:
+            Bid(tricks: 8, suit: BidSuit.spades, bidder: Position.east),
         currentBids: current,
         isInkle: false,
       );
@@ -140,7 +141,8 @@ void main() {
 
       final result = engine.validateBid(
         bidder: Position.west,
-        proposedBid: Bid(tricks: 6, suit: BidSuit.spades, bidder: Position.west),
+        proposedBid:
+            Bid(tricks: 6, suit: BidSuit.spades, bidder: Position.west),
         currentBids: current,
         isInkle: true,
       );
@@ -153,7 +155,8 @@ void main() {
       // No bids yet, east can inkle but must bid tricks=6
       final result = engine.validateBid(
         bidder: Position.east,
-        proposedBid: Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.east),
+        proposedBid:
+            Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.east),
         currentBids: [],
         isInkle: true,
       );
@@ -162,12 +165,14 @@ void main() {
       expect(result.errorMessage, contains('6'));
     });
 
-    test('validateBid accepts valid inkle with tricks=6 and eligible bidder', () {
+    test('validateBid accepts valid inkle with tricks=6 and eligible bidder',
+        () {
       // Dealer is north, so first bidder is east who can inkle
       final engine = BiddingEngine(dealer: Position.north);
       final result = engine.validateBid(
         bidder: Position.east,
-        proposedBid: Bid(tricks: 6, suit: BidSuit.spades, bidder: Position.east),
+        proposedBid:
+            Bid(tricks: 6, suit: BidSuit.spades, bidder: Position.east),
         currentBids: [],
         isInkle: true,
       );

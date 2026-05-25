@@ -61,9 +61,21 @@ void main() {
         _c(Rank.jack, Suit.diamonds), // Left bower (hearts trump)
       ];
       final otherHands = <Position, List<PlayingCard>>{
-        Position.north: [_c(Rank.ace, Suit.spades), _c(Rank.king, Suit.spades), _c(Rank.queen, Suit.spades)],
-        Position.east: [_c(Rank.ace, Suit.clubs), _c(Rank.king, Suit.clubs), _c(Rank.queen, Suit.clubs)],
-        Position.west: [_c(Rank.ace, Suit.diamonds), _c(Rank.king, Suit.diamonds), _c(Rank.queen, Suit.diamonds)],
+        Position.north: [
+          _c(Rank.ace, Suit.spades),
+          _c(Rank.king, Suit.spades),
+          _c(Rank.queen, Suit.spades)
+        ],
+        Position.east: [
+          _c(Rank.ace, Suit.clubs),
+          _c(Rank.king, Suit.clubs),
+          _c(Rank.queen, Suit.clubs)
+        ],
+        Position.west: [
+          _c(Rank.ace, Suit.diamonds),
+          _c(Rank.king, Suit.diamonds),
+          _c(Rank.queen, Suit.diamonds)
+        ],
       };
 
       final analyzer = _makeAnalyzer(
@@ -129,8 +141,14 @@ void main() {
         _c(Rank.ace, Suit.spades),
       ];
       final otherHands = <Position, List<PlayingCard>>{
-        Position.north: [_c(Rank.king, Suit.hearts), _c(Rank.king, Suit.spades)],
-        Position.east: [_c(Rank.queen, Suit.hearts), _c(Rank.queen, Suit.spades)],
+        Position.north: [
+          _c(Rank.king, Suit.hearts),
+          _c(Rank.king, Suit.spades)
+        ],
+        Position.east: [
+          _c(Rank.queen, Suit.hearts),
+          _c(Rank.queen, Suit.spades)
+        ],
         Position.west: [_c(Rank.jack, Suit.hearts), _c(Rank.jack, Suit.spades)],
       };
 
@@ -145,7 +163,8 @@ void main() {
       expect(analyzer.canClaimRemainingTricks(), isTrue);
     });
 
-    test('player loses when opponent has higher card (balanced 1-card each)', () {
+    test('player loses when opponent has higher card (balanced 1-card each)',
+        () {
       // 1 trick, all follow suit - east has ace, south has four
       final playerHand = [_c(Rank.four, Suit.hearts)];
       final otherHands = <Position, List<PlayingCard>>{
@@ -321,7 +340,10 @@ void main() {
       ];
       final otherHands = <Position, List<PlayingCard>>{
         Position.north: [_c(Rank.ace, Suit.clubs), _c(Rank.king, Suit.clubs)],
-        Position.east: [_c(Rank.ace, Suit.diamonds), _c(Rank.king, Suit.diamonds)],
+        Position.east: [
+          _c(Rank.ace, Suit.diamonds),
+          _c(Rank.king, Suit.diamonds)
+        ],
         Position.west: [_c(Rank.ace, Suit.spades), _c(Rank.king, Suit.spades)],
       };
 

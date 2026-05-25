@@ -391,23 +391,29 @@ void main() {
 
     test('equality holds for identical entries', () {
       final bid = Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.north);
-      final a = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
-      final b = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final a =
+          BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final b =
+          BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
       expect(a, equals(b));
       expect(a == b, isTrue);
     });
 
     test('equality is false for different bidders', () {
       final bid = Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.north);
-      final a = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
-      final b = BidEntry(bidder: Position.east, action: BidAction.bid, bid: bid);
+      final a =
+          BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final b =
+          BidEntry(bidder: Position.east, action: BidAction.bid, bid: bid);
       expect(a == b, isFalse);
     });
 
     test('hashCode is consistent', () {
       final bid = Bid(tricks: 7, suit: BidSuit.hearts, bidder: Position.north);
-      final a = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
-      final b = BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final a =
+          BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
+      final b =
+          BidEntry(bidder: Position.north, action: BidAction.bid, bid: bid);
       expect(a.hashCode, equals(b.hashCode));
     });
   });
@@ -419,8 +425,10 @@ void main() {
     });
 
     test('copyWith creates new trick with updated fields', () {
-      final trick = Trick(plays: [], leader: Position.north, trumpSuit: Suit.hearts);
-      final newTrick = trick.copyWith(leader: Position.east, trumpSuit: Suit.spades);
+      final trick =
+          Trick(plays: [], leader: Position.north, trumpSuit: Suit.hearts);
+      final newTrick =
+          trick.copyWith(leader: Position.east, trumpSuit: Suit.spades);
       expect(newTrick.leader, Position.east);
       expect(newTrick.trumpSuit, Suit.spades);
       expect(newTrick.plays, isEmpty);
@@ -431,8 +439,10 @@ void main() {
         card: PlayingCard(rank: Rank.ace, suit: Suit.hearts),
         player: Position.north,
       );
-      final a = Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
-      final b = Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
+      final a =
+          Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
+      final b =
+          Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
       expect(a, equals(b));
     });
 
@@ -443,8 +453,10 @@ void main() {
     });
 
     test('equality is false for different trumpSuits', () {
-      final a = Trick(plays: [], leader: Position.north, trumpSuit: Suit.hearts);
-      final b = Trick(plays: [], leader: Position.north, trumpSuit: Suit.spades);
+      final a =
+          Trick(plays: [], leader: Position.north, trumpSuit: Suit.hearts);
+      final b =
+          Trick(plays: [], leader: Position.north, trumpSuit: Suit.spades);
       expect(a == b, isFalse);
     });
 
@@ -471,7 +483,8 @@ void main() {
         card: PlayingCard(rank: Rank.ace, suit: Suit.hearts),
         player: Position.north,
       );
-      final trick = Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
+      final trick =
+          Trick(plays: [play], leader: Position.north, trumpSuit: Suit.hearts);
       expect(trick.hashCode, equals(trick.hashCode));
     });
   });
