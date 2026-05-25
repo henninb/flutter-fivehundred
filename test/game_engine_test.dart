@@ -405,7 +405,7 @@ void main() {
               anyOf([
                 contains('beat'),
                 contains('Invalid'),
-                contains('Bid must')
+                contains('Bid must'),
               ]),
             );
           }
@@ -880,7 +880,9 @@ void main() {
             }
             // Should be limited to 5
             expect(
-                engine.state.selectedCardIndices.length, lessThanOrEqualTo(5));
+              engine.state.selectedCardIndices.length,
+              lessThanOrEqualTo(5),
+            );
           }
         }
         engine.dispose();
@@ -999,7 +1001,7 @@ void main() {
     // Helper that waits for south's turn, bids, completes kitty, plays all
     // 10 tricks, and advances time for scoring/game-over timers.
     // Returns true if it managed to complete the full sequence.
-    bool _runCompleteHand(FakeAsync async, GameEngine engine) {
+    bool runCompleteHand(FakeAsync async, GameEngine engine) {
       // Wait for south's bidding turn (up to 5 s, 200 ms steps)
       bool southBid = false;
       for (int i = 0; i < 30 && !southBid; i++) {
@@ -1018,7 +1020,9 @@ void main() {
       // Let remaining AI players pass (400 ms each) + kitty-exchange timer (1 s)
       async.elapse(const Duration(seconds: 4));
       if (engine.state.currentPhase != GamePhase.kittyExchange ||
-          engine.state.contractor != Position.south) return false;
+          engine.state.contractor != Position.south) {
+        return false;
+      }
 
       // Pick up kitty (indices 10-14) and discard
       for (int i = 10; i < 15; i++) {
@@ -1051,7 +1055,7 @@ void main() {
         final engine = GameEngine();
         _setupToBidding(engine);
 
-        final completed = _runCompleteHand(async, engine);
+        final completed = runCompleteHand(async, engine);
         if (!completed) {
           engine.dispose();
           return;
@@ -1078,7 +1082,7 @@ void main() {
         final engine = GameEngine();
         _setupToBidding(engine);
 
-        final completed = _runCompleteHand(async, engine);
+        final completed = runCompleteHand(async, engine);
         if (!completed) {
           engine.dispose();
           return;
@@ -1090,7 +1094,9 @@ void main() {
           expect(engine.state.showGameOverDialog, isTrue);
           expect(engine.state.gameOverData, isNotNull);
           expect(
-              engine.state.gameOverData!.winningTeam, equals(Team.northSouth));
+            engine.state.gameOverData!.winningTeam,
+            equals(Team.northSouth),
+          );
 
           // Dismiss should clear dialog
           engine.dismissGameOverDialog();
@@ -1106,7 +1112,7 @@ void main() {
         final engine = GameEngine();
         _setupToBidding(engine);
 
-        final completed = _runCompleteHand(async, engine);
+        final completed = runCompleteHand(async, engine);
         if (!completed || engine.state.currentPhase != GamePhase.gameOver) {
           engine.dispose();
           return;
@@ -1126,7 +1132,7 @@ void main() {
         final engine = GameEngine();
         _setupToBidding(engine);
 
-        final completed = _runCompleteHand(async, engine);
+        final completed = runCompleteHand(async, engine);
         if (!completed || engine.state.currentPhase != GamePhase.scoring) {
           // If game went straight to game-over that's fine too
           engine.dispose();

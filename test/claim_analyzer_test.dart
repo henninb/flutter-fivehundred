@@ -64,17 +64,17 @@ void main() {
         Position.north: [
           _c(Rank.ace, Suit.spades),
           _c(Rank.king, Suit.spades),
-          _c(Rank.queen, Suit.spades)
+          _c(Rank.queen, Suit.spades),
         ],
         Position.east: [
           _c(Rank.ace, Suit.clubs),
           _c(Rank.king, Suit.clubs),
-          _c(Rank.queen, Suit.clubs)
+          _c(Rank.queen, Suit.clubs),
         ],
         Position.west: [
           _c(Rank.ace, Suit.diamonds),
           _c(Rank.king, Suit.diamonds),
-          _c(Rank.queen, Suit.diamonds)
+          _c(Rank.queen, Suit.diamonds),
         ],
       };
 
@@ -143,11 +143,11 @@ void main() {
       final otherHands = <Position, List<PlayingCard>>{
         Position.north: [
           _c(Rank.king, Suit.hearts),
-          _c(Rank.king, Suit.spades)
+          _c(Rank.king, Suit.spades),
         ],
         Position.east: [
           _c(Rank.queen, Suit.hearts),
-          _c(Rank.queen, Suit.spades)
+          _c(Rank.queen, Suit.spades),
         ],
         Position.west: [_c(Rank.jack, Suit.hearts), _c(Rank.jack, Suit.spades)],
       };
@@ -342,7 +342,7 @@ void main() {
         Position.north: [_c(Rank.ace, Suit.clubs), _c(Rank.king, Suit.clubs)],
         Position.east: [
           _c(Rank.ace, Suit.diamonds),
-          _c(Rank.king, Suit.diamonds)
+          _c(Rank.king, Suit.diamonds),
         ],
         Position.west: [_c(Rank.ace, Suit.spades), _c(Rank.king, Suit.spades)],
       };

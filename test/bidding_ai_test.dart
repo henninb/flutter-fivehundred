@@ -56,8 +56,10 @@ void main() {
       final evalWithJoker = BiddingAI.evaluateSuit(handWithJoker, Suit.hearts);
       final evalWithout = BiddingAI.evaluateSuit(handWithoutJoker, Suit.hearts);
 
-      expect(evalWithJoker.estimatedTricks,
-          greaterThan(evalWithout.estimatedTricks));
+      expect(
+        evalWithJoker.estimatedTricks,
+        greaterThan(evalWithout.estimatedTricks),
+      );
       expect(evalWithJoker.hasJoker, isTrue);
       expect(evalWithout.hasJoker, isFalse);
     });
@@ -245,19 +247,6 @@ void main() {
         _c(Rank.four, Suit.hearts),
         _c(Rank.five, Suit.spades),
       ];
-      final handWithoutJoker = [
-        _c(Rank.king, Suit.spades),
-        _c(Rank.four, Suit.spades),
-        _c(Rank.five, Suit.hearts),
-        _c(Rank.six, Suit.clubs),
-        _c(Rank.seven, Suit.diamonds),
-        _c(Rank.eight, Suit.spades),
-        _c(Rank.nine, Suit.hearts),
-        _c(Rank.ten, Suit.clubs),
-        _c(Rank.four, Suit.hearts),
-        _c(Rank.five, Suit.spades),
-      ];
-
       final evalWithJoker = BiddingAI.evaluateNoTrump(handWithJoker);
       expect(evalWithJoker.hasJoker, isTrue);
       expect(evalWithJoker.trumpCount, equals(1));
@@ -455,9 +444,11 @@ void main() {
         // If bidding, must beat 7 spades
         expect(decision.bid, isNotNull);
         expect(
-            decision.bid!.beats(
-                Bid(tricks: 7, suit: BidSuit.spades, bidder: Position.east)),
-            isTrue);
+          decision.bid!.beats(
+            Bid(tricks: 7, suit: BidSuit.spades, bidder: Position.east),
+          ),
+          isTrue,
+        );
       }
     });
 

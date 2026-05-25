@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:fivehundred/src/game/engine/game_engine.dart';
 import 'package:fivehundred/src/game/engine/game_state.dart';
 import 'package:fivehundred/src/game/models/card.dart';
 import 'package:fivehundred/src/game/logic/five_hundred_scorer.dart';
@@ -18,16 +16,6 @@ import 'package:fivehundred/src/ui/widgets/playing_card_widget.dart';
 Widget _wrap(Widget child) {
   return MaterialApp(
     home: Scaffold(body: child),
-  );
-}
-
-Widget _wrapWithProvider(Widget child, [GameEngine? engine]) {
-  final e = engine ?? GameEngine();
-  return ChangeNotifierProvider.value(
-    value: e,
-    child: MaterialApp(
-      home: Scaffold(body: child),
-    ),
   );
 }
 
@@ -61,13 +49,12 @@ void main() {
         winningTeam: Team.northSouth,
         status: GameOverStatus.teamNSWins,
       );
-      bool dismissed = false;
 
       await tester.pumpWidget(
         _wrap(
           GameOverModal(
             data: data,
-            onDismiss: () => dismissed = true,
+            onDismiss: () {},
           ),
         ),
       );
@@ -685,8 +672,6 @@ void main() {
     });
 
     testWidgets('onConfirm callback fires when confirmed', (tester) async {
-      Set<int>? confirmedIndices;
-
       await tester.pumpWidget(
         _wrap(
           SizedBox(
@@ -694,7 +679,7 @@ void main() {
             child: KittyExchangeBottomSheet(
               hand: const [],
               kitty: const [],
-              onConfirm: (indices) => confirmedIndices = indices,
+              onConfirm: (indices) {},
             ),
           ),
         ),

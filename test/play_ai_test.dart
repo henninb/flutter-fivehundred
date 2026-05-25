@@ -186,18 +186,6 @@ void main() {
     });
 
     test('tries to win when opponent is winning', () {
-      // East played ace of hearts, south can beat it with another heart
-      final trick = Trick(
-        plays: [
-          CardPlay(card: _c(Rank.ace, Suit.hearts), player: Position.east),
-        ],
-        leader: Position.east,
-        trumpSuit: Suit.spades,
-      );
-      // South has no hearts, must trump
-      // Wait - if south has no hearts, they can play anything including trump
-      // Let me set up a cleaner scenario
-
       // East leads ace of spades (trump). South has trump king and non-trump.
       final trick2 = Trick(
         plays: [

@@ -690,7 +690,8 @@ void main() {
       final trick = Trick(plays: [], leader: Position.north);
       await tester.pumpWidget(
         _wrap(
-            SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+          SizedBox(width: 400, height: 400, child: TrickArea(trick: trick)),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.blur_circular), findsOneWidget);
@@ -713,7 +714,8 @@ void main() {
       );
       await tester.pumpWidget(
         _wrap(
-            SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+          SizedBox(width: 400, height: 400, child: TrickArea(trick: trick)),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.byType(TrickArea), findsOneWidget);
@@ -733,7 +735,8 @@ void main() {
       );
       await tester.pumpWidget(
         _wrap(
-            SizedBox(width: 400, height: 400, child: TrickArea(trick: trick))),
+          SizedBox(width: 400, height: 400, child: TrickArea(trick: trick)),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.text('♦'), findsWidgets);
