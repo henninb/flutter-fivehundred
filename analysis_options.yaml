@@ -4,6 +4,13 @@ analyzer:
   exclude:
     - generate_icon.dart
     - lib/icon_generator.dart
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   rules:

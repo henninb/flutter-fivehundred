@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../game/models/card.dart';
 
 /// Dialog for nominating a suit when leading with joker in no-trump

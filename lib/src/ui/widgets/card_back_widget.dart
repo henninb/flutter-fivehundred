@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that displays the back of a playing card with a gradient
 /// background and decorative diamond pattern.

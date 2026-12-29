@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../game/models/card.dart';
 import '../../game/engine/game_state.dart';
 import 'playing_card_widget.dart';

@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../game/models/card.dart';
 import '../../../game/logic/deal_utils.dart';
 import '../../../game/models/test_hands.dart';

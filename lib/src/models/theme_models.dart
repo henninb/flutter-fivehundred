@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Theme types for the five hundred game based on seasons and US secular holidays
 enum ThemeType {

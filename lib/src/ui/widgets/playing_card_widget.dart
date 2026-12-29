@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../game/models/card.dart';
 
 /// A widget that displays a playing card with modern styling inspired by
